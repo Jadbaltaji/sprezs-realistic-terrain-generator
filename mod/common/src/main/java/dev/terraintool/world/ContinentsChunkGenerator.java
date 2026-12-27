@@ -347,7 +347,8 @@ public class ContinentsChunkGenerator extends ChunkGenerator {
 				if (topFill == null) {
 					topFill = fill.is(Blocks.DIRT) ? Blocks.GRASS_BLOCK.defaultBlockState() : fill;
 				}
-				boolean under = inside(boxes, x, z);
+				// Before generation 3 a piece cleared the plants over it however deep it lay.
+				boolean under = inside(boxes, x, z, generation >= 3 ? ground : Integer.MIN_VALUE);
 				// The highest floor of a rigid piece standing over this column.
 				int floor = Integer.MIN_VALUE;
 				for (BoundingBox b : floors) {
@@ -391,10 +392,10 @@ public class ContinentsChunkGenerator extends ChunkGenerator {
 		}
 	}
 
-	/** Whether column (x, z) is within any of the boxes (whatever its height). */
-	private static boolean inside(List<BoundingBox> boxes, int x, int z) {
+	/** Whether column (x, z) is within any of the boxes that reach up to {@code ground} (a trial chamber's lie far under it). */
+	private static boolean inside(List<BoundingBox> boxes, int x, int z, int ground) {
 		for (BoundingBox b : boxes) {
-			if (b.minX() <= x && x <= b.maxX() && b.minZ() <= z && z <= b.maxZ()) {
+			if (b.maxY() >= ground && b.minX() <= x && x <= b.maxX() && b.minZ() <= z && z <= b.maxZ()) {
 				return true;
 			}
 		}

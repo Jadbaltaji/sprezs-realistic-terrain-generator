@@ -55,7 +55,7 @@ public record ContinentsSettings(Optional<Double> continentScale, Optional<Doubl
 	 * continents of mixed biomes for worlds that ask for them, and the tuner's own tree species
 	 * where its definition has them; 3: bare rock in the biome of the snow or the ground round it,
 	 * so the weather doesn't change across a mountain,
-	 * and dry land cut away for a structure left dry). A world of a newer one was made by a
+	 * and dry land cut away for a structure left dry, and plants kept over structures buried under them). A world of a newer one was made by a
 	 * later version and isn't opened ({@link KeptDefinition}). The generator's own is
 	 * {@code NEWEST_GENERATION} in crates/mc-export, which GeneratorTest checks this against.
 	 */
